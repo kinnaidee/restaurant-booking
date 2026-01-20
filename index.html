@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>KinNaiDee</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #eee;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: white;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .restaurant {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+        }
+
+        .address {
+            color: #666;
+            font-size: 15px;
+        }
+
+        input, select, button {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #2c7adf;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2c7adf;
+        }
+
+        .review-btn {
+            margin-top: 10px;
+            background: #555;
+        }
+    </style>
+
+   <script>
+function enableTime(dateId, timeId) {
+    const date = document.getElementById(dateId).value;
+    document.getElementById(timeId).disabled = (date === "");
+}
+
+function bookTable(restaurant, id) {
+    const name = document.getElementById("name" + id).value;
+    const date = document.getElementById("date" + id).value;
+    const time = document.getElementById("time" + id).value;
+    const people = document.getElementById("people" + id).value;
+    const result = document.getElementById("result");
+
+    if (!name || !date || !time || !people) {
+        result.style.color = "red";
+        result.innerText = "Please fill in all booking details.";
+        return;
+    }
+
+    result.style.color = "green";
+    result.innerText =
+        "Booking confirmed!\n" +
+        "Restaurant: " + restaurant + "\n" +
+        "Name: " + name + "\n" +
+        "Date: " + date + "\n" +
+        "Time: " + time + "\n" +
+        "People: " + people;
+}
+</script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Restaurant / ร้านอาหาร - KinNaiDee</h1>
+
+    <!-- Restaurant 1 -->
+    <div class="restaurant">
+        <h2>
+            <strong>Baan Suan Thai Kitchen</strong>
+            <span class="address"> – 123 Garden Road, Phasi Charoen, Bangkok</span>
+        </h2>
+
+        <p>🕒 Open: 10:00 – 21:00</p>
+
+        <input type="text" id="name1" placeholder="Customer Name">
+
+        <input type="date" id="date1" onchange="enableTime('date1','time1')">
+
+        <select id="time1" disabled>
+            <option value="">Select Time</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>12:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>15:00</option>
+            <option>16:00</option>
+            <option>17:00</option>
+            <option>18:00</option>
+            <option>19:00</option>
+            <option>20:00</option>
+        </select>
+
+        <select id="people1">
+            <option value="">Number of People</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5+</option>
+        </select>
+
+        <button onclick="bookTable('Baan Suan Thai Kitchen', 1)">Book Table</button>
+
+        <a href="review1.html">
+            <button class="review-btn">View Reviews</button>
+            <p id="result" style="font-weight: bold; margin-top: 10px;"></p>
+
+        </a>
+    </div>
+
+    <!-- Restaurant 2 -->
+    <div class="restaurant">
+        <h2>
+            <strong>Japanese BBQ Grill</strong>
+            <span class="address"> – 88 Rama IX Road, Huai Khwang, Bangkok</span>
+        </h2>
+
+        <p>🕒 Open: 17:00 – 23:00</p>
+
+        <input type="text" id="name2" placeholder="Customer Name">
+
+        <input type="date" id="date2" onchange="enableTime('date2','time2')">
+
+        <select id="time2" disabled>
+            <option value="">Select Time</option>
+            <option>17:00</option>
+            <option>18:00</option>
+            <option>19:00</option>
+            <option>20:00</option>
+            <option>21:00</option>
+            <option>22:00</option>
+        </select>
+
+        <select id="people2">
+            <option value="">Number of People</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5+</option>
+        </select>
+
+        <button onclick="bookTable('Japanese BBQ Grill', 2)">Book Table</button>
+
+        <a href="review2.html">
+            <button class="review-btn">View Reviews</button>
+            <p id="result" style="font-weight: bold; margin-top: 10px;"></p>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
